@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "ThaiCards",
+    "slug": "ThaiCards",
+    "scheme": "thaicards",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f0f1a"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.yourname.thaicards"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0f0f1a"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2aed3807-cdff-452b-af56-9a908f448eee"
+      }
+    }
+  }
+}
