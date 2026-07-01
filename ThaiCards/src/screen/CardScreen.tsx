@@ -95,7 +95,7 @@ export default function CardsScreen({ words, onWordsChange }: Props) {
         horizontal
         showsHorizontalScrollIndicator={false}
         style={s.catScroll}
-        contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+        contentContainerStyle={s.catScrollContent}
       >
         {CATEGORIES.map((c) => (
           <TouchableOpacity
@@ -104,7 +104,11 @@ export default function CardsScreen({ words, onWordsChange }: Props) {
             onPress={() => setActiveCat(c.key as Category | "all")}
           >
             <Text
-              style={[s.catPillText, activeCat === c.key && { color: "white" }]}
+              style={[
+                s.catPillText,
+                activeCat === c.key && s.catPillTextActive,
+              ]}
+              numberOfLines={1}
             >
               {c.label}
             </Text>
@@ -177,20 +181,52 @@ const s = StyleSheet.create({
     borderColor: C.border,
     paddingHorizontal: 14,
   },
-  searchIcon: { fontSize: 16, marginRight: 8 },
-  searchInput: { flex: 1, color: C.text, fontSize: 15, paddingVertical: 13 },
+  searchIcon: {
+    fontSize: 16,
+    marginRight: 8,
+  },
+  searchInput: {
+    flex: 1,
+    color: C.text,
+    fontSize: 15,
+    paddingVertical: 13,
+  },
 
-  catScroll: { marginBottom: 12 },
+  catScroll: {
+    maxHeight: 44,
+    marginBottom: 12,
+  },
+  catScrollContent: {
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 4,
+    alignItems: "center",
+  },
   catPill: {
     backgroundColor: C.surface,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: R.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minWidth: 50,
+    flexShrink: 0,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  catPillActive: { backgroundColor: C.accent, borderColor: C.accent },
-  catPillText: { fontSize: 12, fontWeight: "600", color: C.dim },
+  catPillActive: {
+    backgroundColor: C.accent,
+    borderColor: C.accent,
+  },
+  catPillText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: C.dim,
+    textAlign: "center",
+  },
+  catPillTextActive: {
+    color: "white",
+  },
 
   header: {
     flexDirection: "row",
@@ -211,7 +247,11 @@ const s = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  badgeText: { fontSize: 11, fontWeight: "700", color: C.dim },
+  badgeText: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: C.dim,
+  },
 
   empty: {
     flex: 1,
@@ -248,5 +288,9 @@ const s = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 12,
   },
-  fabText: { fontSize: 30, color: "white", lineHeight: 34 },
+  fabText: {
+    fontSize: 30,
+    color: "white",
+    lineHeight: 34,
+  },
 });

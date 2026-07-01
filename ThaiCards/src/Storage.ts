@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { Word, Category } from "./Types";
@@ -58,9 +59,17 @@ export async function saveWords(words: Word[]): Promise<void> {
 }
 
 export async function loadApiKey(): Promise<string> {
-  return (await SecureStore.getItemAsync(APIKEY_KEY)) ?? "";
+  if (Platform.OS === "web") {
+    return (await AsyncStorage.getItem(APIKEY_KEY)) ?? "";
+  } else {
+    return (await SecureStore.getItemAsync(APIKEY_KEY)) ?? "";
+  }
 }
 
 export async function saveApiKey(key: string): Promise<void> {
-  await SecureStore.setItemAsync(APIKEY_KEY, key);
+  if (Platform.OS === "web") {
+    await AsyncStorage.setItem(APIKEY_KEY, key);
+  } else {
+    await SecureStore.setItemAsync(APIKEY_KEY, key);
+  }
 }

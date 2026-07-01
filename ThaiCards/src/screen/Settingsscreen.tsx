@@ -32,7 +32,7 @@ export default function SettingsScreen({
     if (!keyInput.trim()) return;
     await saveApiKey(keyInput.trim());
     onApiKeyChange(keyInput.trim());
-    Alert.alert("✅ Saved", "Gemini API key saved!");
+    Alert.alert("✅ Saved", "Groq API key saved!");
   };
 
   const handleReset = () => {
@@ -67,10 +67,10 @@ export default function SettingsScreen({
     >
       {/* API Key */}
       <View style={shared.card}>
-        <Text style={shared.cardTitle}>🔑 Gemini API Key</Text>
+        <Text style={shared.cardTitle}>🔑 Groq API Key</Text>
         <Text style={shared.cardDesc}>
-          Get a free key at aistudio.google.com → "Get API key" → Create → Copy
-          it here. Works with your existing Google / Gemini Premium account.
+          Get a free API key at console.groq.com. Create an account, generate a
+          new API key, and paste it here to enable AI features.
         </Text>
         <TextInput
           style={[
@@ -79,7 +79,7 @@ export default function SettingsScreen({
           ]}
           value={keyInput}
           onChangeText={setKeyInput}
-          placeholder="AIza..."
+          placeholder="gsk_..."
           placeholderTextColor={C.dim}
           secureTextEntry
           autoCapitalize="none"

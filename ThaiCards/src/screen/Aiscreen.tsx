@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { callGemini, buildSentencePrompt, buildLookupPrompt } from "@/Gemini";
+import { callGroq, buildSentencePrompt, buildLookupPrompt } from "@/Groq";
 import { saveWords, uid } from "../Storage";
 import { C, shared } from "../Theme";
 import { Word } from "../Types";
@@ -50,7 +50,7 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
       return;
     }
     if (!apiKey) {
-      Alert.alert("No API key", "Add your Gemini key in the Setup tab first!");
+      Alert.alert("No API key", "Add your API key in the Setup tab first!");
       return;
     }
 
@@ -61,7 +61,7 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
         .map((w) => `- ${w.word} → "${w.pronun}"`)
         .join("\n");
       const prompt = buildSentencePrompt(wordList, chipWords, sentencePrompt);
-      setSentenceResult(await callGemini(apiKey, prompt));
+      setSentenceResult(await callGroq(apiKey, prompt));
     } catch (e: any) {
       setSentenceResult("Error: " + e.message);
     }
@@ -71,14 +71,14 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
   const handleLookup = async () => {
     if (!lookupText.trim()) return;
     if (!apiKey) {
-      Alert.alert("No API key", "Add your Gemini key in the Setup tab first!");
+      Alert.alert("No API key", "Add your API key in the Setup tab first!");
       return;
     }
     setLookupLoading(true);
     setLookupResult("");
     try {
       setLookupResult(
-        await callGemini(apiKey, buildLookupPrompt(lookupText.trim())),
+        await callGroq(apiKey, buildLookupPrompt(lookupText.trim())),
       );
     } catch (e: any) {
       setLookupResult("Error: " + e.message);
@@ -122,7 +122,7 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
       <View style={shared.card}>
         <Text style={shared.cardTitle}>🤖 Build a Sentence</Text>
         <Text style={shared.cardDesc}>
-          Tap words from your list, then hit Go. Gemini builds a Thai sentence
+          Tap words from your list, then hit Go. The AI builds a Thai sentence
           in your phonetic style.
         </Text>
 

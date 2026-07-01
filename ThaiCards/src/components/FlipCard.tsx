@@ -61,12 +61,23 @@ export default function FlipCard({ item, onEdit, onDelete }: Props) {
         ]}
       >
         <View style={s.actions}>
-          <TouchableOpacity style={s.actionBtn} onPress={() => onEdit(item)}>
+          <TouchableOpacity
+            style={s.actionBtn}
+            hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+            onPress={(e) => {
+              e.stopPropagation();
+              onEdit(item);
+            }}
+          >
             <Text>✏️</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[s.actionBtn, s.actionBtnDanger]}
-            onPress={() => onDelete(item.id)}
+            hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+            onPress={(e) => {
+              e.stopPropagation();
+              onDelete(item.id);
+            }}
           >
             <Text>🗑</Text>
           </TouchableOpacity>
@@ -123,6 +134,8 @@ const s = StyleSheet.create({
     right: 10,
     flexDirection: "row",
     gap: 6,
+    zIndex: 10,
+    elevation: 10,
   },
   actionBtn: {
     backgroundColor: "rgba(255,255,255,0.1)",
