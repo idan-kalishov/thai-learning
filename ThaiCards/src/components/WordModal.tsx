@@ -30,6 +30,7 @@ const CATEGORY_OPTIONS = CATEGORIES.filter((c) => c.key !== "all") as {
 export default function WordModal({ visible, word, onSave, onClose }: Props) {
   const [text, setText] = useState("");
   const [pronun, setPronun] = useState("");
+  const [thai, setThai] = useState(""); // Added Thai state
   const [cat, setCat] = useState<Category>("general");
   const [note, setNote] = useState("");
 
@@ -37,11 +38,13 @@ export default function WordModal({ visible, word, onSave, onClose }: Props) {
     if (word) {
       setText(word.word);
       setPronun(word.pronun);
+      setThai(word.thai || ""); // Load Thai
       setCat(word.category);
-      setNote(word.note);
+      setNote(word.note || "");
     } else {
       setText("");
       setPronun("");
+      setThai("");
       setCat("general");
       setNote("");
     }
@@ -55,6 +58,7 @@ export default function WordModal({ visible, word, onSave, onClose }: Props) {
     onSave({
       word: text.trim(),
       pronun: pronun.trim(),
+      thai: thai.trim(), // Save Thai
       category: cat,
       note: note.trim(),
     });
@@ -87,12 +91,21 @@ export default function WordModal({ visible, word, onSave, onClose }: Props) {
             autoFocus={!word}
           />
 
-          <Text style={shared.label}>How to Say It</Text>
+          <Text style={shared.label}>Thai Script (for Audio)</Text>
+          <TextInput
+            style={shared.input}
+            value={thai}
+            onChangeText={setThai}
+            placeholder="นอน"
+            placeholderTextColor={C.dim}
+          />
+
+          <Text style={shared.label}>How to Say It (Phonetic)</Text>
           <TextInput
             style={shared.input}
             value={pronun}
             onChangeText={setPronun}
-            placeholder="noon"
+            placeholder="nawn"
             placeholderTextColor={C.dim}
           />
 
@@ -100,7 +113,7 @@ export default function WordModal({ visible, word, onSave, onClose }: Props) {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={{ marginBottom: 14 }}
+            style={{ marginBottom: 14, height: 44 }}
           >
             <View style={{ flexDirection: "row", gap: 8 }}>
               {CATEGORY_OPTIONS.map((c) => (
@@ -171,12 +184,7 @@ const s = StyleSheet.create({
     alignSelf: "center",
     marginBottom: 20,
   },
-  title: {
-    fontSize: 18,
-    fontWeight: "900",
-    color: C.text,
-    marginBottom: 18,
-  },
+  title: { fontSize: 18, fontWeight: "900", color: C.text, marginBottom: 18 },
   catPill: {
     backgroundColor: C.bg,
     borderWidth: 1,
@@ -185,13 +193,6 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 7,
   },
-  catPillActive: {
-    backgroundColor: C.accent,
-    borderColor: C.accent,
-  },
-  catPillText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: C.dim,
-  },
+  catPillActive: { backgroundColor: C.accent, borderColor: C.accent },
+  catPillText: { fontSize: 12, fontWeight: "600", color: C.dim },
 });

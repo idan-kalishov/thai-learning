@@ -13,7 +13,8 @@ export interface Word {
   word: string;
   pronun: string;
   category: Category;
-  note: string;
+  note?: string;
+  thai?: string;
 }
 
 export type Tab = "cards" | "ai" | "settings";

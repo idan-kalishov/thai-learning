@@ -1,11 +1,13 @@
 import React, { useRef, useState } from "react";
 import {
+  Alert,
   Animated,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import * as Speech from "expo-speech";
 import { C, R } from "../Theme";
 import { Word } from "../Types";
 import { CATEGORIES } from "../Storage";
@@ -28,6 +30,19 @@ export default function FlipCard({ item, onEdit, onDelete }: Props) {
       useNativeDriver: true,
     }).start();
     setFlipped((f) => !f);
+  };
+
+  const speakThai = (e: any) => {
+    e.stopPropagation(); // stops the card flipping when you tap the speaker
+    if (item.thai) {
+      // Uses the Thai voice you installed on Android
+      Speech.speak(item.thai, { language: "th-TH", rate: 0.9 });
+    } else {
+      Alert.alert(
+        "No Thai script yet",
+        `Tap the ✏️ button and fill in the "Thai Script" field so the app can say "${item.word}" out loud.`,
+      );
+    }
   };
 
   const frontRotate = anim.interpolate({
@@ -54,6 +69,7 @@ export default function FlipCard({ item, onEdit, onDelete }: Props) {
     <TouchableOpacity onPress={flip} activeOpacity={0.9} style={s.wrap}>
       {/* FRONT */}
       <Animated.View
+        pointerEvents={flipped ? "none" : "auto"}
         style={[
           s.face,
           s.front,
@@ -61,6 +77,13 @@ export default function FlipCard({ item, onEdit, onDelete }: Props) {
         ]}
       >
         <View style={s.actions}>
+          <TouchableOpacity
+            style={s.speakBtn}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            onPress={speakThai}
+          >
+            <Text style={s.speakIcon}>🔊</Text>
+          </TouchableOpacity>
           <TouchableOpacity
             style={s.actionBtn}
             hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
@@ -89,12 +112,22 @@ export default function FlipCard({ item, onEdit, onDelete }: Props) {
 
       {/* BACK */}
       <Animated.View
+        pointerEvents={flipped ? "auto" : "none"}
         style={[
           s.face,
           s.back,
           { opacity: backOpacity, transform: [{ rotateY: backRotate }] },
         ]}
       >
+        <View style={s.actions}>
+          <TouchableOpacity
+            style={s.speakBtn}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            onPress={speakThai}
+          >
+            <Text style={s.speakIcon}>🔊</Text>
+          </TouchableOpacity>
+        </View>
         <Text style={s.pronun}>{item.pronun}</Text>
         {item.note ? <Text style={s.note}>{item.note}</Text> : null}
         <Text style={s.hint}>tap to flip back</Text>
@@ -147,6 +180,17 @@ const s = StyleSheet.create({
   },
   actionBtnDanger: {
     backgroundColor: "rgba(192,57,43,0.3)",
+  },
+  speakBtn: {
+    backgroundColor: C.gold,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  speakIcon: {
+    fontSize: 16,
   },
   word: {
     fontSize: 18,

@@ -181,21 +181,9 @@ const s = StyleSheet.create({
     borderColor: C.border,
     paddingHorizontal: 14,
   },
-  searchIcon: {
-    fontSize: 16,
-    marginRight: 8,
-  },
-  searchInput: {
-    flex: 1,
-    color: C.text,
-    fontSize: 15,
-    paddingVertical: 13,
-  },
-
-  catScroll: {
-    maxHeight: 44,
-    marginBottom: 12,
-  },
+  searchIcon: { fontSize: 16, marginRight: 8 },
+  searchInput: { flex: 1, color: C.text, fontSize: 15, paddingVertical: 13 },
+  catScroll: { maxHeight: 44, marginBottom: 12 },
   catScrollContent: {
     gap: 8,
     paddingHorizontal: 16,
@@ -214,20 +202,14 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  catPillActive: {
-    backgroundColor: C.accent,
-    borderColor: C.accent,
-  },
+  catPillActive: { backgroundColor: C.accent, borderColor: C.accent },
   catPillText: {
     fontSize: 13,
     fontWeight: "600",
     color: C.dim,
     textAlign: "center",
   },
-  catPillTextActive: {
-    color: "white",
-  },
-
+  catPillTextActive: { color: "white" },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -247,12 +229,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  badgeText: {
-    fontSize: 11,
-    fontWeight: "700",
-    color: C.dim,
-  },
-
+  badgeText: { fontSize: 11, fontWeight: "700", color: C.dim },
   empty: {
     flex: 1,
     alignItems: "center",
@@ -271,7 +248,6 @@ const s = StyleSheet.create({
     textAlign: "center",
     lineHeight: 22,
   },
-
   fab: {
     position: "absolute",
     bottom: 28,
@@ -288,9 +264,5 @@ const s = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 12,
   },
-  fabText: {
-    fontSize: 30,
-    color: "white",
-    lineHeight: 34,
-  },
+  fabText: { fontSize: 30, color: "white", lineHeight: 34 },
 });

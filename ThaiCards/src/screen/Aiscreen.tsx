@@ -96,6 +96,10 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
       .find((l) => l.startsWith("THAI (phonetic):"))
       ?.replace("THAI (phonetic):", "")
       .trim();
+    const script = lines
+      .find((l) => l.startsWith("THAI SCRIPT:"))
+      ?.replace("THAI SCRIPT:", "")
+      .trim();
     if (!w || !ph) return;
     const updated = [
       ...words,
@@ -103,6 +107,7 @@ export default function AIScreen({ words, apiKey, onWordsChange }: Props) {
         id: uid(),
         word: w,
         pronun: ph,
+        thai: script || "",
         category: "general" as const,
         note: "from AI lookup",
       },
